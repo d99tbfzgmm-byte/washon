@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>워시온 · 정의관 세탁실</title>
+<meta name="claude:search" content="고려대학교 세종캠퍼스 정의관 기숙사 세탁실의 세탁기·건조기 이용 현황을 보여 주는 모바일 웹 프로토타입입니다. 사용 시작, 대기 신청, 남은 시간 타이머, 수거 완료를 체험할 수 있습니다. 크림슨 색의 깔끔한 앱 느낌이며 코인세탁방 앱과 비슷합니다.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f5f7;--card:#fff;--tx:#1b1a1f;--sub:#6e6b76;--line:#e8e6ec;--brand:#8b0029;--brand2:#b3123f;--ok:#12a150;--run:#2563eb;--wait:#f08a00;--okb:#e3f6ea;--runb:#e4ecfe;--waitb:#fff0d6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme="light"]){}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121115;--card:#1d1b22;--tx:#f3f1f6;--sub:#a09cab;--line:#2d2a35;--brand:#e0436e;--brand2:#e0436e;--okb:#12301f;--runb:#16254a;--waitb:#3a2a0a;--ok:#3ccf7a;--run:#6b9bff;--wait:#ffb340}}
+:root[data-theme="dark"]{--bg:#121115;--card:#1d1b22;--tx:#f3f1f6;--sub:#a09cab;--line:#2d2a35;--brand:#e0436e;--brand2:#e0436e;--okb:#12301f;--runb:#16254a;--waitb:#3a2a0a;--ok:#3ccf7a;--run:#6b9bff;--wait:#ffb340}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.45}
+.app{max-width:520px;margin:0 auto;padding:0 16px 96px}
+header{display:flex;align-items:center;gap:10px;padding:18px 0 8px}
+header .t{font-weight:800;font-size:20px;letter-spacing:-.5px}
+header .s{font-size:12px;color:var(--sub)}
+.hero{background:linear-gradient(135deg,var(--brand),#c2185b);color:#fff;border-radius:22px;padding:18px;margin:8px 0 14px}
+.hero{position:relative}.hero h2,.hero p{padding-right:84px}.hero .mas{position:absolute;right:14px;top:14px;width:80px;height:80px}.emp{width:64px;height:64px;display:block;margin:0 auto 6px}.hero h2{margin:0 0 2px;font-size:18px}.hero p{margin:0;font-size:13px;opacity:.85}
+.sum{display:flex;gap:10px;margin-top:14px}
+.sum div{flex:1;background:rgba(255,255,255,.16);border-radius:14px;padding:10px 12px}
+.sum b{font-size:22px}.sum span{font-size:12px;opacity:.9;display:block}
+.alert{background:var(--waitb);color:var(--wait);border-radius:16px;padding:12px 14px;margin-bottom:12px;font-weight:700;font-size:14px}
+.alert.g{background:var(--okb);color:var(--ok)}
+h3{font-size:14px;color:var(--sub);margin:18px 2px 8px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;position:relative;overflow:hidden}
+.card.mine{border:2px solid var(--brand)}
+.top{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.chip{font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px}
+.idle .chip{background:var(--okb);color:var(--ok)}.run .chip{background:var(--runb);color:var(--run)}.done .chip{background:var(--waitb);color:var(--wait)}
+.ringw{position:relative;width:96px;height:96px;margin:10px auto 6px}
+.ringw svg{transform:rotate(-90deg)}
+.ringw .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:19px;font-variant-numeric:tabular-nums}
+.ringw .c small{font-size:10px;font-weight:600;color:var(--sub)}
+.idle{--c:var(--ok)}.run{--c:var(--run)}.done{--c:var(--wait)}
+.meta{text-align:center;font-size:12px;color:var(--sub);min-height:34px}
+.meta b{color:var(--tx)}
+.btn{width:100%;border:0;border-radius:12px;padding:10px;font-weight:700;font-size:13px;margin-top:8px;cursor:pointer;background:var(--brand);color:#fff;font-family:inherit}
+.btn.o{background:transparent;color:var(--tx);border:1.5px solid var(--line)}
+.btn.w{background:var(--wait);color:#fff}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav div{display:flex;width:100%;max-width:520px}
+nav button{flex:1;border:0;background:none;padding:10px 0 12px;font-size:12px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--brand)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 16px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row:last-child{border:0}.row span{color:var(--sub)}.row b{text-align:right}
+ol{margin:0;padding-left:20px;font-size:14px}ol li{margin:8px 0}
+.empty{text-align:center;color:var(--sub);padding:30px 0;font-size:14px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:11px 16px;border-radius:14px;font-size:13px;font-weight:600;z-index:20;max-width:90%;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sheet>div{background:var(--card);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px))}
+.sheet h4{margin:0 0 6px;font-size:18px}.sheet p{margin:0 0 6px;color:var(--sub);font-size:14px}
+.demo{border:1.5px dashed var(--line);border-radius:18px;padding:12px 14px;margin-top:18px}
+.demo p{font-size:12px;color:var(--sub);margin:0 0 4px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="tg" viewBox="0 0 48 48"><circle cx="10" cy="14" r="6.5" fill="#f5a31a"/><circle cx="38" cy="14" r="6.5" fill="#f5a31a"/><circle cx="10" cy="14" r="3" fill="#fff4e0"/><circle cx="38" cy="14" r="3" fill="#fff4e0"/><ellipse cx="24" cy="27" rx="17" ry="15" fill="#f5a31a"/><path d="M24 13v7M18 14.5l1.5 5M30 14.5l-1.5 5M7.5 25l5 1M7.5 31l5-1M40.5 25l-5 1M40.5 31l-5-1" stroke="#3a1a10" stroke-width="2.2" stroke-linecap="round" fill="none"/><ellipse cx="24" cy="33" rx="9" ry="7" fill="#fff4e0"/><circle cx="17" cy="26" r="2.2" fill="#3a1a10"/><circle cx="31" cy="26" r="2.2" fill="#3a1a10"/><circle cx="17.7" cy="25.3" r=".7" fill="#fff"/><circle cx="31.7" cy="25.3" r=".7" fill="#fff"/><path d="M21.5 30h5l-2.5 3z" fill="#8b0029"/><path d="M24 33v2M21 36c1.5 1.2 4.5 1.2 6 0" stroke="#3a1a10" stroke-width="1.5" stroke-linecap="round" fill="none"/></symbol></svg>
+<div class="app">
+<header>
+<svg width="44" height="44" viewBox="0 0 48 48" aria-label="워시온 로고"><rect width="48" height="48" rx="14" fill="#8b0029"/><use href="#tg" x="4" y="6" width="40" height="40"/><circle cx="40" cy="8" r="2.5" fill="#fff" opacity=".8"/><circle cx="34" cy="5" r="1.6" fill="#fff" opacity=".5"/></svg>
+<div><div class="t">워시온</div><div class="s">고려대 세종 · 정의관 지하 1층 세탁실</div></div>
+</header>
+<div id="v"></div>
+</div>
+<nav><div id="nav"></div></nav>
+<div id="ov"></div><div id="tt"></div>
+<script>
+var KEY='sejong_laundry_v1',M=60000,DUR={w:45,d:50},PR={w:'1,500원',d:'1,000원'},PAY={w:'카드·현금',d:'현금만'},TAB='home',S;
+function seed(){var n=Date.now();function d(id,t,nm,s,e,o,q){return{id:id,t:t,n:nm,s:s,end:e,o:o,q:q,idleAt:0,nu:0,my:0,nuAt:0}}
+return{devices:[d('W1','w','세탁기 1','run',n+21*M,'u1',['u2','u3']),d('W2','w','세탁기 2','done',n-6*M,'u4',['u5']),d('W3','w','세탁기 3','run',n+38*M,'u6',[]),d('W4','w','세탁기 4','idle',0,null,[]),d('D1','d','건조기 1','run',n+12*M,'u7',['u8']),d('D2','d','건조기 2','idle',0,null,[])]}}
+function load(){try{var r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return}}catch(e){}S=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function dev(id){return S.devices.filter(function(x){return x.id===id})[0]}
+function hm(t){return new Date(t).toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit',hour12:false})}
+function mmss(ms){ms=Math.max(0,Math.ceil(ms/1000));var m=Math.floor(ms/60),s=ms%60;return (m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function toast(m){var t=document.getElementById('tt');t.innerHTML='<div class="toast">'+m+'</div>';clearTimeout(toast.h);toast.h=setTimeout(function(){t.innerHTML=''},3000)}
+function freed(d){d.s='idle';d.o=null;d.end=0;d.idleAt=Date.now();d.nu=0;d.my=0;if(d.q[0]==='me')toast(d.n+' 내 차례예요! 지금 시작하세요')}
+function nb(d,pos){if(!(d.s==='done'&&pos))return '';var cd=d.my&&Date.now()-d.my<30000;return '<button class="btn w" data-a="nudge" data-id="'+d.id+'"'+(cd?' disabled':'')+'>'+(cd?'요청 보냄 ✓':'🔔 수거 요청 보내기')+'</button>'}
+function card(d){
+var me=d.o==='me',pos=d.q.indexOf('me')+1,C=213.6,now=Date.now(),tot=DUR[d.t]*M;
+var st=d.s==='idle'?'사용 가능':d.s==='run'?'사용 중':'수거 대기';
+var pr=d.s==='run'?1-Math.max(0,d.end-now)/tot:d.s==='done'?1:0;
+var big=d.s==='run'?'<span data-end="'+d.end+'">'+mmss(d.end-now)+'</span><small>남음</small>':d.s==='done'?'<span>완료</span><small data-since="'+d.end+'">'+Math.max(0,Math.floor((now-d.end)/M))+'분 경과</small>':'<span>비어 있음</span>';
+if(d.s==='idle')big='<span style="font-size:14px">비어 있음</span>';
+var meta=d.s==='run'?'<b>'+hm(d.end)+'</b> 종료 예정':d.s==='done'?(me?'내 세탁물을 수거해 주세요':'수거를 기다리는 중'):'지금 바로 사용 가능';
+meta+='<br>대기 <b>'+d.q.length+'명</b>'+(pos?' · 내 순서 <b style="color:var(--brand)">'+pos+'번</b>':'');
+if(d.s==='done'&&(d.nu||0))meta+='<br><b style="color:var(--wait)">수거 요청 '+d.nu+'회</b>';
+if(d.s==='idle'&&d.q.length&&d.q[0]!=='me')meta='대기 1번님이 곧 사용해요';
+var b='';
+if(d.s==='idle'){var blocked=d.q.length&&d.q[0]!=='me';b='<button class="btn" data-a="start" data-id="'+d.id+'"'+(blocked?' disabled':'')+'>'+(pos===1?'내 차례! 시작':'사용 시작')+'</button>'}
+else if(d.s==='run'&&me)b='<button class="btn o" data-a="cancel" data-id="'+d.id+'">사용 취소</button>';
+else if(d.s==='done'&&me)b='<button class="btn w" data-a="collect" data-id="'+d.id+'">수거 완료</button>';
+else b=nb(d,pos)+(pos?'<button class="btn o" data-a="leave" data-id="'+d.id+'">대기 취소</button>':'<button class="btn" data-a="join" data-id="'+d.id+'">대기 신청</button>');
+return '<div class="card '+d.s+(me?' mine':'')+'"><div class="top"><span>'+d.n+(me?' · 나':'')+'</span><span class="chip">'+st+'</span></div><div class="ringw"><svg width="96" height="96"><circle cx="48" cy="48" r="34" fill="none" stroke="var(--line)" stroke-width="9"/><circle data-ring="'+d.id+'" cx="48" cy="48" r="34" fill="none" stroke="var(--c)" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pr))+'"/></svg><div class="c">'+big+'</div></div><div class="meta">'+meta+'</div>'+b+'</div>'}
+function render(){
+var w=S.devices.filter(function(x){return x.t==='w'}),dd=S.devices.filter(function(x){return x.t==='d'}),av=function(a){return a.filter(function(x){return x.s==='idle'}).length};
+var h='';
+if(TAB==='home'){
+var mine=S.devices.filter(function(x){return x.o==='me'&&x.s==='done'}),turn=S.devices.filter(function(x){return x.s==='idle'&&x.q[0]==='me'});
+mine.forEach(function(x){h+='<div class="alert">'+x.n+' 종료! '+(x.nu?x.nu+'명이 수거를 기다리고 있어요':'세탁물을 수거해 주세요')+'</div>'});
+turn.forEach(function(x){h+='<div class="alert g">'+x.n+' 내 차례예요! 지금 시작할 수 있어요</div>'});
+h+='<div class="hero"><svg class="mas" viewBox="0 0 84 84"><circle cx="42" cy="42" r="40" fill="#fff" opacity=".95"/><circle cx="42" cy="42" r="33" fill="#8b0029" opacity=".15"/><use href="#tg" x="11" y="12" width="62" height="62"/><circle cx="66" cy="20" r="3" fill="#8b0029" opacity=".25"/><circle cx="72" cy="30" r="2" fill="#8b0029" opacity=".25"/></svg><h2>세탁실 실시간 현황</h2><p>내려가기 전에 확인하세요</p><div class="sum"><div><b>'+av(w)+'/'+w.length+'</b><span>세탁기 사용 가능</span></div><div><b>'+av(dd)+'/'+dd.length+'</b><span>건조기 사용 가능</span></div></div></div>';
+h+='<h3>세탁기 · 45분 · 1,500원</h3><div class="grid">'+w.map(card).join('')+'</div><h3>건조기 · 50분 · 1,000원</h3><div class="grid">'+dd.map(card).join('')+'</div>';
+h+='<div class="demo"><p>시연 도구 (기획서 시연용)</p><button class="btn o" data-a="fast">사용 중인 기기를 10초 뒤 종료시키기</button><button class="btn o" data-a="queue">다른 이용자가 내 기기에 대기 신청하기</button><button class="btn o" data-a="reset">모든 데이터 초기화</button></div>'}
+else if(TAB==='mine'){
+var my=S.devices.filter(function(x){return x.o==='me'}),qq=S.devices.filter(function(x){return x.q.indexOf('me')>=0});
+h+='<h3>내가 사용 중인 기기</h3>'+(my.length?'<div class="grid">'+my.map(card).join('')+'</div>':'<div class="empty"><svg class="emp"><use href="#tg" width="64" height="64"/></svg>사용 중인 기기가 없어요</div>');
+h+='<h3>내 대기 현황</h3>'+(qq.length?'<div class="grid">'+qq.map(card).join('')+'</div>':'<div class="empty"><svg class="emp"><use href="#tg" width="64" height="64"/></svg>대기 신청한 기기가 없어요</div>')}
+else{
+h+='<h3>이용 요금</h3><div class="list"><div class="row"><span>세탁기 4대</span><b>45분 · 1,500원<br>카드·현금</b></div><div class="row"><span>건조기 2대</span><b>50분 · 1,000원<br>현금만</b></div><div class="row"><span>위치</span><b>정의관 지하 1층</b></div></div>';
+h+='<h3>이용 방법</h3><div class="list" style="padding:10px 16px"><ol><li>기기에 붙은 QR코드를 스캔해 워시온에 접속해요.</li><li>세탁물을 넣고 결제한 뒤 사용 시작을 눌러요.</li><li>모두 사용 중이면 대기 신청을 하고 순서를 기다려요.</li><li>종료되면 수거 대기로 바뀌어요. 세탁물을 꺼낸 뒤 수거 완료를 눌러요.</li><li>수거가 늦어지면 대기 중인 이용자가 수거 요청 알림을 보낼 수 있어요. 연속으로는 보낼 수 없어요.</li><li>잘못 눌렀다면 사용 취소로 되돌릴 수 있어요.</li></ol></div><p style="font-size:12px;color:var(--sub);margin:12px 2px">센서 없이 이용자가 직접 등록하는 방식이에요. 서로를 위해 종료 후 바로 수거해 주세요.</p>'}
+document.getElementById('v').innerHTML=h;
+document.getElementById('nav').innerHTML=[['home','🧺','현황'],['mine','🙋','내 이용'],['guide','📋','안내']].map(function(t){return '<button class="'+(TAB===t[0]?'on':'')+'" data-tab="'+t[0]+'"><span>'+t[1]+'</span>'+t[2]+'</button>'}).join('')}
+function tick(){var now=Date.now(),ch=false,C=213.6;
+S.devices.forEach(function(d){
+if(d.s==='run'&&d.end<=now){d.s='done';ch=true;if(d.o==='me')toast(d.n+' 종료! 세탁물을 수거해 주세요 🧺')}
+if(d.s==='done'&&d.o==='me'&&d.q.length&&(d.nu||0)<d.q.length&&now-d.end>20000*((d.nu||0)+1)){d.nu=(d.nu||0)+1;ch=true;toast('🔔 '+d.n+' 수거 요청이 왔어요 ('+d.nu+'명)')}
+if(d.s==='done'&&d.o!=='me'&&d.nu&&d.nuAt&&now-d.nuAt>12000){freed(d);ch=true}
+if(d.my&&now-d.my>=30000){d.my=0;ch=true}
+if(d.s==='idle'&&d.q.length&&d.q[0]!=='me'&&d.idleAt&&now-d.idleAt>15000){d.o=d.q.shift();d.s='run';d.end=now+DUR[d.t]*M;ch=true}});
+if(ch){save();render();return}
+document.querySelectorAll('[data-end]').forEach(function(e){e.textContent=mmss(e.getAttribute('data-end')-now)});
+document.querySelectorAll('[data-since]').forEach(function(e){e.textContent=Math.max(0,Math.floor((now-e.getAttribute('data-since'))/M))+'분 경과'});
+document.querySelectorAll('[data-ring]').forEach(function(e){var d=dev(e.getAttribute('data-ring'));if(d.s==='run')e.setAttribute('stroke-dashoffset',C*Math.max(0,d.end-now)/(DUR[d.t]*M))})}
+function sheet(d){document.getElementById('ov').innerHTML='<div class="sheet" data-a="close"><div><h4>'+d.n+' 사용을 시작할까요?</h4><p>'+DUR[d.t]+'분 · '+PR[d.t]+' ('+PAY[d.t]+')</p><p>세탁물을 넣고 결제를 마친 뒤 시작을 눌러 주세요. 예상 종료 '+hm(Date.now()+DUR[d.t]*M)+'</p><button class="btn" data-a="go" data-id="'+d.id+'" style="padding:14px;font-size:15px">시작하기</button><button class="btn o" data-a="close" style="padding:14px;font-size:15px">닫기</button></div></div>'}
+document.addEventListener('click',function(e){
+var t=e.target.closest('[data-tab],[data-a]');if(!t)return;
+if(t.dataset.tab){TAB=t.dataset.tab;render();return}
+var a=t.dataset.a,d=t.dataset.id?dev(t.dataset.id):null;
+if(a==='close'){if(e.target.closest('[data-a="go"]'))return;document.getElementById('ov').innerHTML='';return}
+if(a==='start'){sheet(d);return}
+if(a==='go'){document.getElementById('ov').innerHTML='';d.q=d.q.filter(function(x){return x!=='me'});d.s='run';d.o='me';d.end=Date.now()+DUR[d.t]*M;toast(d.n+' 사용을 시작했어요')}
+if(a==='cancel'){freed(d);toast('사용을 취소했어요')}
+if(a==='collect'){freed(d);toast('수거 완료! 다음 이용자에게 알려 드려요')}
+if(a==='join'){d.q.push('me');toast('대기 신청 완료 · 내 순서 '+d.q.length+'번')}
+if(a==='nudge'){d.nu=(d.nu||0)+1;d.my=Date.now();d.nuAt=Date.now();toast(d.n+' 이용자에게 수거 요청을 보냈어요')}
+if(a==='queue'){var mm=S.devices.filter(function(x){return x.o==='me'});mm.forEach(function(x){x.q.push('u'+(9+x.q.length))});toast(mm.length?'내 기기에 대기자가 생겼어요':'먼저 기기를 사용 시작해 주세요')}
+if(a==='leave'){d.q=d.q.filter(function(x){return x!=='me'});toast('대기를 취소했어요')}
+if(a==='fast'){S.devices.forEach(function(x){if(x.s==='run')x.end=Date.now()+10000});toast('10초 뒤 종료돼요')}
+if(a==='reset'){S=seed();toast('초기화했어요')}
+save();render()});
+load();render();setInterval(tick,1000);
+</script>
+</body>
+</html>
